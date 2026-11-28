@@ -400,6 +400,46 @@ p{margin:0}
 .note{margin-top:20px;padding:18px 24px;font-size:20px;line-height:1.35;color:var(--soft)}
 .note b{color:var(--white);font-weight:600}
 
+/* ---------- 20 · simulation method ---------- */
+.method{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;margin-top:auto;align-items:stretch}
+.yr-box{padding:26px 32px 8px}
+.yr{list-style:none;margin:6px 0 0;padding:0}
+.yr li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;align-items:baseline;padding:20px 0;border-top:1px solid var(--line)}
+.yr li:first-child{border-top:0}
+.yr .k{font:900 64px/.8 var(--display);font-stretch:56%;color:var(--blue-ink)}
+.yr h3{font-size:38px;font-weight:900;font-stretch:58%;margin-bottom:8px}
+.yr p{font-size:18px;line-height:1.35;color:var(--soft)}
+.runs{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:end}
+.tally{grid-column:1/-1;padding:24px 30px 28px}
+.tally .big{font-size:140px;margin-top:14px}
+.mini{padding:20px 24px 22px}
+.mini b{display:block;font:900 72px/.85 var(--display);font-stretch:56%}
+.mini p{margin-top:10px;font-size:18px;line-height:1.3;color:var(--soft)}
+.twice{grid-column:1/-1;padding:20px 24px 22px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
+.pair p{font-size:19px;line-height:1.3;color:var(--soft);padding-left:14px;border-left:2px solid var(--blue)}
+.pair b{color:var(--white);font-weight:600}
+
+/* ---------- 22 · why it fails ---------- */
+.fail{display:grid;grid-template-columns:750px minmax(0,1fr);gap:64px;margin-top:auto;align-items:center}
+.cycle{position:relative;width:750px;height:500px}
+.cycle svg{position:absolute;inset:0;width:100%;height:100%}
+.cycle ellipse{fill:none;stroke:var(--blue);stroke-width:2;stroke-dasharray:3 9;stroke-linecap:round;opacity:.7}
+.cycle path{fill:none;stroke:var(--blue);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.node{position:absolute;width:270px;padding:18px 22px 20px;transform:translate(-50%,-50%)}
+.node h3{font-size:36px;font-weight:900;font-stretch:58%;margin-bottom:8px}
+.node p{font-size:17px;line-height:1.3;color:var(--soft)}
+.node.blue h3,.node.blue p{color:var(--ink)}
+.node.blue p{font-weight:500}
+.n1{left:375px;top:80px}
+.n2{left:596px;top:343px}
+.n3{left:154px;top:343px}
+.hub{position:absolute;left:375px;top:250px;width:230px;transform:translate(-50%,-50%);text-align:center;font-size:18px;line-height:1.35;color:var(--mute)}
+.hub .label{display:block;margin-bottom:8px;color:var(--blue-ink)}
+.facts{display:grid;gap:22px}
+.facts p:not(.label){font-size:22px;line-height:1.4;color:var(--soft);padding-left:18px;border-left:2px solid var(--line)}
+.facts b{color:var(--white);font-weight:600}
+
 /* ---------- 21 · result chart ---------- */
 .result{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:40px;margin-top:auto;align-items:end}
 .chart svg{display:block;width:100%;height:auto;overflow:visible}
@@ -446,7 +486,12 @@ p{margin:0}
 .do li::before{content:counter(d);font:900 64px/.8 var(--display);font-stretch:56%}
 
 @media (max-width:760px),(max-aspect-ratio:3/4){
-  .steps,.stats,.result,.opts,.reco{grid-template-columns:1fr;gap:12px}
+  .steps,.stats,.result,.opts,.reco,.method,.fail,.pair{grid-template-columns:1fr;gap:12px}
+  .tally .big{font-size:96px}
+  .cycle{width:auto;height:auto;display:grid;gap:12px}
+  .cycle svg{display:none}
+  .node,.hub{position:static;width:auto;transform:none}
+  .hub{text-align:left}
   .step + .step::before{content:none}
   .stats b{font-size:72px}
   .res-cards .big{font-size:84px}
@@ -684,18 +729,25 @@ html:not(.js) .slide{position:relative;visibility:visible;min-height:100vh}
   <div class="stage"><div class="vf"><i></i><i></i><i></i><i></i></div><div class="content">
     <p class="eyebrow" data-in>04 · Simulation · Method</p>
     <h2 data-split>AI agents ran the market until 2030</h2>
-    <div class="steps" style="--n:3">
-      <div class="blue step" data-in><p class="label">Every year</p><h3>Three AI agents decide</h3><p>Each one runs a company: GoPro, DJI or Insta360, renamed A, B and C. They set prices, launches, R&amp;D, marketing and data deals</p></div>
-      <div class="glass step" data-in><p class="label">Then</p><h3>The market reacts</h3><p>Fixed rules turn those decisions into buyers, revenue, costs and cash</p></div>
-      <div class="glass step" data-in><p class="label">Until 2030</p><h3>Next year, again</h3><p>2026 uses what the companies really did. The agents decide 2027 to 2030</p></div>
+    <div class="method">
+      <div class="glass yr-box" data-in>
+        <p class="label">Each year of a game</p>
+        <ol class="yr">
+          <li><span class="k">1</span><div><h3>Three AI agents decide</h3><p>Each one runs a company: GoPro, DJI or Insta360, renamed A, B and C. They set prices, launches, R&amp;D, marketing and data deals</p></div></li>
+          <li><span class="k">2</span><div><h3>The market reacts</h3><p>Fixed rules turn those decisions into buyers, revenue, costs and cash</p></div></li>
+          <li><span class="k">3</span><div><h3>Next year, again</h3><p>2026 uses what the companies really did. The agents decide 2027 to 2030</p></div></li>
+        </ol>
+      </div>
+      <div class="runs">
+        <div class="blue tally" data-in><p class="label">Games played</p><div class="big" data-count="1920">1,920</div></div>
+        <div class="glass mini" data-in><b>4</b><p>strategies tested for GoPro</p></div>
+        <div class="glass mini" data-in><b>8</b><p>possible worlds</p></div>
+        <div class="glass twice" data-in>
+          <p class="label">Each game was played twice</p>
+          <div class="pair"><p><b>GoPro alone</b></p><p><b>GoPro with Starman</b> paying every loss</p></div>
+        </div>
+      </div>
     </div>
-    <div class="stats" style="--n:4">
-      <div class="lead" data-in><b data-count="1920">1,920</b><p>games played</p></div>
-      <div data-in><b>4</b><p>strategies tested for GoPro</p></div>
-      <div data-in><b>8</b><p>possible worlds</p></div>
-      <div data-in><b>$1.14</b><p>total cost of running them</p></div>
-    </div>
-    <p class="glass note" data-in>Each game was played twice: <b>GoPro alone</b>, and <b>GoPro with Starman</b> paying every loss</p>
   </div></div>
 </section>
 
@@ -720,9 +772,7 @@ html:not(.js) .slide{position:relative;visibility:visible;min-height:100vh}
           <text x="714" y="124" class="on-w">DJI 52%</text>
           <text x="714" y="172">Insta360 43%</text>
           <text x="714" y="392" class="on-gp">GoPro</text><text x="714" y="412" class="on-gp">≈0%</text>
-        </svg>
-        <figcaption class="label">Unit share, median of the 960 games with Starman. The market grows from 10.2M to 14.3M cameras</figcaption>
-      </figure>
+        </svg>      </figure>
       <div class="res-cards">
         <div class="blue" data-in><p class="label">With Starman</p><div class="big">0 / 960</div><p>games where the cameras pay their way in 2030</p></div>
         <div class="glass warn" data-in><p class="label">Alone</p><div class="big down">0 / 960</div><p>games where GoPro gets past 2026 without running out of cash</p></div>
@@ -736,17 +786,25 @@ html:not(.js) .slide{position:relative;visibility:visible;min-height:100vh}
   <div class="stage"><div class="vf"><i></i><i></i><i></i><i></i></div><div class="content">
     <p class="eyebrow" data-in>04 · Simulation · Why it fails</p>
     <h2 data-split>Every strategy fails the same way</h2>
-    <div class="steps" style="--n:4">
-      <div class="blue step" data-in><p class="label">1</p><h3>Revenue falls</h3><p>$360M in 2026, $174M at best in 2030</p></div>
-      <div class="glass step" data-in><p class="label">2</p><h3>R&amp;D shrinks</h3><p>GoPro pays for it out of that revenue</p></div>
-      <div class="glass step" data-in><p class="label">3</p><h3>Quality falls</h3><p>From 75 to 52, while DJI reaches 68</p></div>
-      <div class="glass step" data-in><p class="label">4</p><h3>Buyers leave</h3><p>1.1M cameras in 2026, almost none in 2030</p></div>
-    </div>
-    <p class="loop" data-in>Then the next year starts with less revenue, and the loop repeats</p>
-    <div class="stats" style="--n:3">
-      <div class="lead" data-in><b>$200M</b><p>of R&amp;D a year to keep up with DJI, on about $300M of revenue</p></div>
-      <div data-in><b>$128–371M</b><p>paid by Starman in 2027–30. The strategy changes the size of the bill, and GoPro still ends at zero</p></div>
-      <div data-in><b>0 / 8</b><p>worlds where even the best possible plan pays its way</p></div>
+    <div class="fail">
+      <div class="cycle">
+        <svg viewBox="0 0 750 500" aria-hidden="true">
+          <ellipse cx="375" cy="255" rx="255" ry="175"/>
+          <path d="M-11,-10 L7,0 L-11,10" transform="translate(595.8 167.5) rotate(49.9)"/>
+          <path d="M-11,-10 L7,0 L-11,10" transform="translate(375 430) rotate(180)"/>
+          <path d="M-11,-10 L7,0 L-11,10" transform="translate(154.2 167.5) rotate(-49.9)"/>
+        </svg>
+        <div class="node blue n1" data-in><h3>Revenue falls</h3><p>$360M in 2026, $174M at best in 2030</p></div>
+        <div class="node glass n2" data-in><h3>R&amp;D shrinks</h3><p>GoPro pays for it out of that revenue</p></div>
+        <div class="node glass n3" data-in><h3>Buyers leave</h3><p>1.1M cameras in 2026, almost none in 2030</p></div>
+        <p class="hub" data-in><span class="label">Every year</span>The next year starts with less revenue, and the loop repeats</p>
+      </div>
+      <div class="facts" data-in>
+        <p class="label">What the games show</p>
+        <p>To keep up with DJI, GoPro would need about <b>$200M</b> of R&amp;D a year, on about <b>$300M</b> of revenue</p>
+        <p>Starman pays <b>$128–371M</b> in 2027–30. The strategy changes the size of the bill, and GoPro still ends at zero</p>
+        <p>In none of the <b>8</b> worlds does even the best possible plan pay its way</p>
+      </div>
     </div>
   </div></div>
 </section>
