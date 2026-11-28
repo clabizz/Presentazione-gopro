@@ -380,6 +380,79 @@ p{margin:0}
 .src-cols li:first-child{border-top:0}
 .src-cols li::before{content:counter(s,decimal-leading-zero);font:500 12px/1.6 var(--mono);color:var(--blue-ink)}
 
+/* ---------- 20 · simulation: steps and stat rows ---------- */
+.steps{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:44px;margin-top:auto}
+.step{position:relative;padding:24px 26px 26px}
+.step + .step::before{content:"→";position:absolute;left:-34px;top:50%;transform:translateY(-50%);font:900 34px/1 var(--display);color:var(--blue)}
+.step .label{color:var(--blue-ink)}
+.step h3{font-size:40px;font-weight:900;font-stretch:58%;margin:10px 0}
+.step p{font-size:18px;line-height:1.35;color:var(--soft)}
+.step.blue .label{color:#073449}
+.step.blue h3,.step.blue p{color:var(--ink)}
+.step.blue p{font-weight:500}
+.loop{margin-top:16px;font-size:19px;color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:28px;margin-top:34px}
+.stats > div{padding-top:18px;border-top:1px solid var(--line)}
+.stats .lead{border-top:3px solid var(--blue)}
+.stats b{display:block;font:900 100px/.85 var(--display);font-stretch:56%;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stats .lead b{color:var(--blue-ink)}
+.stats p{margin-top:12px;font-size:18px;line-height:1.35;color:var(--soft)}
+.note{margin-top:20px;padding:18px 24px;font-size:20px;line-height:1.35;color:var(--soft)}
+.note b{color:var(--white);font-weight:600}
+
+/* ---------- 21 · result chart ---------- */
+.result{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:40px;margin-top:auto;align-items:end}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font:500 15px var(--mono);letter-spacing:.06em;fill:var(--mute)}
+.chart .grid{stroke:var(--line);stroke-width:1}
+.chart polyline{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+.chart .gp{stroke:var(--blue);stroke-width:5}
+.chart .dji{stroke:rgba(243,246,247,.75);stroke-width:2.5}
+.chart .ins{stroke:rgba(243,246,247,.4);stroke-width:2.5}
+.chart .zone{fill:rgba(0,168,232,.07)}
+.chart text.on-gp{fill:var(--blue-ink);font-weight:600}
+.chart text.on-w{fill:var(--white)}
+.chart .label{margin-top:16px}
+.res-cards{display:grid;gap:12px}
+.res-cards > div{padding:24px 30px 26px}
+.res-cards .big{font-size:120px;margin:12px 0 10px}
+.res-cards p:last-child{font-size:19px;line-height:1.3;color:var(--soft)}
+.res-cards .blue p:last-child{color:var(--ink);font-weight:500}
+
+/* ---------- 22 · options ---------- */
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:auto}
+.opt{padding:26px 28px 28px;display:flex;flex-direction:column}
+.opt .letter{font:900 64px/.8 var(--display);font-stretch:56%;color:transparent;-webkit-text-stroke:1.5px var(--blue-ink)}
+.opt h3{font-size:42px;font-weight:900;font-stretch:58%;margin:14px 0 8px}
+.opt > p{font-size:18px;line-height:1.35;color:var(--soft);min-height:2.7em}
+.opt dl{margin:14px 0 0;display:grid}
+.opt dl div{padding:10px 0;border-top:1px solid var(--line)}
+.opt dt{font:500 12px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.opt dd{margin:4px 0 0;font:600 19px/1.3 var(--body)}
+.opt .verdict{margin-top:auto;padding-top:16px;font:500 14px/1.35 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.opt.blue .letter{-webkit-text-stroke-color:var(--ink)}
+.opt.blue > p,.opt.blue h3,.opt.blue dd,.opt.blue .verdict{color:var(--ink)}
+.opt.blue dt{color:#073449}
+.opt.blue dl div{border-color:rgba(3,8,12,.22)}
+.opt.blue .verdict{font-weight:600}
+
+/* ---------- 23 · recommendation ---------- */
+.reco{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px;margin-top:auto}
+.reco > div{padding:28px 32px 30px}
+.reco .kpis{margin-top:14px}
+.reco .kpi{grid-template-columns:170px minmax(0,1fr)}
+.do{list-style:none;margin:14px 0 0;padding:0;counter-reset:d}
+.do li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:baseline;padding:16px 0;border-top:1px solid rgba(3,8,12,.22);font-size:21px;line-height:1.3;font-weight:500;counter-increment:d}
+.do li::before{content:counter(d);font:900 64px/.8 var(--display);font-stretch:56%}
+
+@media (max-width:760px),(max-aspect-ratio:3/4){
+  .steps,.stats,.result,.opts,.reco{grid-template-columns:1fr;gap:12px}
+  .step + .step::before{content:none}
+  .stats b{font-size:72px}
+  .res-cards .big{font-size:84px}
+  .reco .kpi{grid-template-columns:1fr}
+}
+
 /* ---------- phones and portrait screens: no scaling, each slide scrolls ---------- */
 @media (max-width:760px),(max-aspect-ratio:3/4){
   .stage{left:0;top:0;width:100%;height:100%;margin:0;transform:none;overflow-y:auto;overscroll-behavior:contain}
@@ -606,6 +679,133 @@ html:not(.js) .slide{position:relative;visibility:visible;min-height:100vh}
   </div></div>
 </section>
 
+<!-- 20 · simulation method -->
+<section data-sec="sim" class="slide" data-where="04 · Simulation · Method" aria-label="AI agents ran the market until 2030">
+  <div class="stage"><div class="vf"><i></i><i></i><i></i><i></i></div><div class="content">
+    <p class="eyebrow" data-in>04 · Simulation · Method</p>
+    <h2 data-split>AI agents ran the market until 2030</h2>
+    <div class="steps" style="--n:3">
+      <div class="blue step" data-in><p class="label">Every year</p><h3>Three AI agents decide</h3><p>Each one runs a company: GoPro, DJI or Insta360, renamed A, B and C. They set prices, launches, R&amp;D, marketing and data deals</p></div>
+      <div class="glass step" data-in><p class="label">Then</p><h3>The market reacts</h3><p>Fixed rules turn those decisions into buyers, revenue, costs and cash</p></div>
+      <div class="glass step" data-in><p class="label">Until 2030</p><h3>Next year, again</h3><p>2026 uses what the companies really did. The agents decide 2027 to 2030</p></div>
+    </div>
+    <div class="stats" style="--n:4">
+      <div class="lead" data-in><b data-count="1920">1,920</b><p>games played</p></div>
+      <div data-in><b>4</b><p>strategies tested for GoPro</p></div>
+      <div data-in><b>8</b><p>possible worlds</p></div>
+      <div data-in><b>$1.14</b><p>total cost of running them</p></div>
+    </div>
+    <p class="glass note" data-in>Each game was played twice: <b>GoPro alone</b>, and <b>GoPro with Starman</b> paying every loss</p>
+  </div></div>
+</section>
+
+<!-- 21 · simulation result -->
+<section data-sec="sim" class="slide" data-where="04 · Simulation · Result" aria-label="GoPro fails in all 1,920 games">
+  <div class="stage"><div class="vf"><i></i><i></i><i></i><i></i></div><div class="content">
+    <p class="eyebrow" data-in>04 · Simulation · Result</p>
+    <h2 data-split>GoPro fails in all 1,920 games</h2>
+    <div class="result">
+      <figure class="chart" style="margin:0" data-in>
+        <svg viewBox="0 0 820 450" role="img" aria-label="Unit share 2025 to 2030: DJI 66% to 52%, Insta360 13% to 43%, GoPro 18% to about 0%">
+          <rect class="zone" x="188" y="20" width="512" height="380"/>
+          <text x="198" y="64" class="on-gp">SIMULATED</text>
+          <line class="grid" x1="60" x2="700" y1="400" y2="400"/><line class="grid" x1="60" x2="700" y1="291.4" y2="291.4"/><line class="grid" x1="60" x2="700" y1="182.9" y2="182.9"/><line class="grid" x1="60" x2="700" y1="74.3" y2="74.3"/>
+          <text x="48" y="405" text-anchor="end">0%</text><text x="48" y="296" text-anchor="end">20%</text><text x="48" y="188" text-anchor="end">40%</text><text x="48" y="79" text-anchor="end">60%</text>
+          <text x="60" y="432" text-anchor="middle">2025</text><text x="188" y="432" text-anchor="middle">2026</text><text x="316" y="432" text-anchor="middle">2027</text><text x="444" y="432" text-anchor="middle">2028</text><text x="572" y="432" text-anchor="middle">2029</text><text x="700" y="432" text-anchor="middle">2030</text>
+          <polyline class="dji" pathLength="1" points="60,41.7 188,26.5 316,40.1 444,97.6 572,92.7 700,118.8"/>
+          <polyline class="ins" pathLength="1" points="60,329.4 188,306.6 316,265.4 444,208.9 572,199.7 700,166.6"/>
+          <polyline class="gp" pathLength="1" points="60,302.3 188,342.5 316,372.3 444,383.7 572,398.4 700,400"/>
+          <circle cx="60" cy="302.3" r="7" fill="var(--blue)"/><circle cx="700" cy="400" r="7" fill="var(--blue)"/>
+          <text x="74" y="290" class="on-gp">18%</text>
+          <text x="714" y="124" class="on-w">DJI 52%</text>
+          <text x="714" y="172">Insta360 43%</text>
+          <text x="714" y="392" class="on-gp">GoPro</text><text x="714" y="412" class="on-gp">≈0%</text>
+        </svg>
+        <figcaption class="label">Unit share, median of the 960 games with Starman. The market grows from 10.2M to 14.3M cameras</figcaption>
+      </figure>
+      <div class="res-cards">
+        <div class="blue" data-in><p class="label">With Starman</p><div class="big">0 / 960</div><p>games where the cameras pay their way in 2030</p></div>
+        <div class="glass warn" data-in><p class="label">Alone</p><div class="big down">0 / 960</div><p>games where GoPro gets past 2026 without running out of cash</p></div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- 22 · why it fails -->
+<section data-sec="sim" class="slide" data-where="04 · Simulation · Why it fails" aria-label="Every strategy fails the same way">
+  <div class="stage"><div class="vf"><i></i><i></i><i></i><i></i></div><div class="content">
+    <p class="eyebrow" data-in>04 · Simulation · Why it fails</p>
+    <h2 data-split>Every strategy fails the same way</h2>
+    <div class="steps" style="--n:4">
+      <div class="blue step" data-in><p class="label">1</p><h3>Revenue falls</h3><p>$360M in 2026, $174M at best in 2030</p></div>
+      <div class="glass step" data-in><p class="label">2</p><h3>R&amp;D shrinks</h3><p>GoPro pays for it out of that revenue</p></div>
+      <div class="glass step" data-in><p class="label">3</p><h3>Quality falls</h3><p>From 75 to 52, while DJI reaches 68</p></div>
+      <div class="glass step" data-in><p class="label">4</p><h3>Buyers leave</h3><p>1.1M cameras in 2026, almost none in 2030</p></div>
+    </div>
+    <p class="loop" data-in>Then the next year starts with less revenue, and the loop repeats</p>
+    <div class="stats" style="--n:3">
+      <div class="lead" data-in><b>$200M</b><p>of R&amp;D a year to keep up with DJI, on about $300M of revenue</p></div>
+      <div data-in><b>$128–371M</b><p>paid by Starman in 2027–30. The strategy changes the size of the bill, and GoPro still ends at zero</p></div>
+      <div data-in><b>0 / 8</b><p>worlds where even the best possible plan pays its way</p></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- 23 · three options -->
+<section data-sec="strat" class="slide" data-where="05 · Strategy · Options" aria-label="Three ways out of cameras">
+  <div class="stage"><div class="vf"><i></i><i></i><i></i><i></i></div><div class="content">
+    <p class="eyebrow" data-in>05 · Strategy · Options</p>
+    <h2 data-split>Three ways out of cameras</h2>
+    <div class="opts">
+      <div class="glass opt" data-in>
+        <span class="letter">A</span><h3>AI data-center optics</h3>
+        <p>Sell Starman’s optical transceivers under the GoPro name</p>
+        <dl><div><dt>Market</dt><dd>$26B in 2026, +57%</dd></div><div><dt>GoPro resource used</dt><dd>None</dd></div><div><dt>Rivals</dt><dd>Coherent, Lumentum</dd></div><div><dt>Capital needed</dt><dd>Very high</dd></div></dl>
+        <p class="verdict">Good for Starman, but it uses nothing GoPro has</p>
+      </div>
+      <div class="glass opt" data-in>
+        <span class="letter">B</span><h3>US defense</h3>
+        <p>Cameras and optics for defense and government buyers</p>
+        <dl><div><dt>Market</dt><dd>Small, and closed to DJI</dd></div><div><dt>GoPro resource used</dt><dd>Patents, in part</dd></div><div><dt>Rivals</dt><dd>Specialists already sell there</dd></div><div><dt>Capital needed</dt><dd>Medium</dd></div></dl>
+        <p class="verdict">Brings revenue soon, but stays a side business</p>
+      </div>
+      <div class="blue opt" data-in>
+        <span class="letter">C</span><h3>Data for physical AI</h3>
+        <p>Gear to record first-person video that trains robots</p>
+        <dl><div><dt>Market</dt><dd>$10B+ by 2030, about +30% a year</dd></div><div><dt>GoPro resource used</dt><dd>Video archive, users, consent system</dd></div><div><dt>Rivals</dt><dd>No standard device yet</dd></div><div><dt>Capital needed</dt><dd>Low</dd></div></dl>
+        <p class="verdict">Our choice</p>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- 24 · recommendation -->
+<section data-sec="strat" class="slide" data-where="05 · Strategy · Recommendation" aria-label="GoPro should sell its video data">
+  <div class="stage"><div class="vf"><i></i><i></i><i></i><i></i></div><div class="content">
+    <p class="eyebrow" data-in>05 · Strategy · Recommendation</p>
+    <h2 data-split>GoPro should sell its video data</h2>
+    <div class="reco">
+      <div class="glass" data-in>
+        <p class="label">Already happening</p>
+        <div class="kpis">
+          <div class="kpi"><b>India</b><p>Workers film their hands with head cameras so robots can learn from them</p></div>
+          <div class="kpi"><b>160K</b><p>hours a month collected by one startup, which says it needs “billions”</p></div>
+          <div class="kpi"><b>$2.6</b><p>per hour of video, shot on phones and generic headsets. There is no standard device</p></div>
+        </div>
+      </div>
+      <div class="blue" data-in>
+        <p class="label">What GoPro does</p>
+        <ol class="do">
+          <li>Head and wrist camera kits for companies that collect robot training data</li>
+          <li>A cloud service and app that check video quality and user consent</li>
+          <li>License the archive to many buyers, splitting revenue 50/50 with users</li>
+        </ol>
+      </div>
+    </div>
+    <p class="glass note" data-in><b>Starman brings the capital and US manufacturing.</b> Defense sales (option B) bring revenue in the meantime</p>
+  </div></div>
+</section>
+
 <!-- 19 · sources -->
 <section data-sec="src" class="slide sources" data-where="GoPro · Sources" aria-label="Sources">
   <div class="stage"><div class="vf"><i></i><i></i><i></i><i></i></div><div class="content">
@@ -632,11 +832,19 @@ html:not(.js) .slide{position:relative;visibility:visible;min-height:100vh}
         <li>CineD · TechRadar · TipRanks · Newsshooter</li>
         <li>Caixin Global, Insta360 profit falls as R&amp;D surges (April 2026)</li>
       </ol></div>
+      <div style="display:grid;gap:10px">
       <div class="glass" data-in><h3>Macro environment</h3><ol>
         <li>DroneLife, new DJI products not sold in the US</li>
         <li>Asia News Network, memory chip shortage (TrendForce data)</li>
         <li>Photonics.com, GoPro to merge with Starman Optical</li>
       </ol></div>
+      <div class="glass" data-in><h3>Simulation and strategy</h3><ol>
+        <li>Tranchero et al. (2026), Strategic Management Journal: simulation method</li>
+        <li>TrendForce, optical transceiver market</li>
+        <li>KRDO / Scripps News</li>
+        <li>Al Jazeera, workers in India filming robot training data</li>
+      </ol></div>
+      </div>
     </div>
   </div></div>
 </section>
@@ -726,6 +934,7 @@ html:not(.js) .slide{position:relative;visibility:visible;min-height:100vh}
     t.from($$('.bar .track i, .mrow .pos', s), { scaleX: 0, duration: 1.1, stagger: .1, ease: 'power3.out' }, .45);
     t.from($$('.mrow .neg', s), { scaleX: 0, duration: 1.1, ease: 'power3.out' }, .45);
     t.from($$('.assets i', s), { scaleY: 0, duration: 1, stagger: .15, ease: 'power3.out' }, .45);
+    t.from($$('.chart polyline', s), { strokeDashoffset: 1, duration: 1.4, stagger: .12, ease: 'power2.out' }, .45);
     t.from($$('.meter .seg i.f, .tl div', s), { autoAlpha: 0, duration: .2, stagger: .03 }, .5);
     $$('[data-count]', s).forEach(el => {
       const end = +el.dataset.count, o = { v: 0 };
