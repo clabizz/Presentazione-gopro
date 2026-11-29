@@ -39,6 +39,7 @@ button{font:inherit;color:inherit}
 /* the dive: a photo behind every slide, black on slide 1, lighter and deeper with each slide (--depth 0 to 1, set in go) */
 .sea{position:fixed;inset:0;overflow:hidden;background:var(--night)}
 .sea img{width:100%;height:100%;object-fit:cover;object-position:50% calc(var(--depth,0) * 55%);opacity:calc(var(--depth,0) * .5);transform:scale(calc(1.15 - var(--depth,0) * .15));transition:opacity 1.6s ease,object-position 1.6s ease,transform 1.6s ease}
+.surface .sea img{opacity:1}  /* last slide: the photo alone, full brightness */
 .slide{position:absolute;inset:0;overflow:hidden;visibility:hidden}
 .slide.on{visibility:visible}
 .stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;margin:-450px 0 0 -800px;transform:scale(var(--s));transform-origin:50% 50%}
@@ -378,16 +379,6 @@ p{margin:0}
 .next .label{color:#073449}
 .next .go{font:900 90px/.8 var(--display);font-stretch:56%}
 
-/* ---------- 19 · sources ---------- */
-.sources .content{padding-bottom:70px}
-.src-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:30px;align-items:start}
-.src-cols > div{padding:22px 24px}
-.src-cols h3{font-size:30px;margin-bottom:12px;color:var(--blue-ink)}
-.src-cols ol{list-style:none;margin:0;padding:0;counter-reset:s}
-.src-cols li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;padding:5px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.3;color:var(--soft);counter-increment:s}
-.src-cols li:first-child{border-top:0}
-.src-cols li::before{content:counter(s,decimal-leading-zero);font:500 12px/1.6 var(--mono);color:var(--blue-ink)}
-
 /* ---------- 20 · simulation: steps and stat rows ---------- */
 .steps{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:44px;margin-top:auto}
 .step{position:relative;padding:24px 26px 26px}
@@ -516,17 +507,22 @@ p{margin:0}
 .opt.blue dl div{border-color:rgba(3,8,12,.22)}
 .opt.blue .verdict{font-weight:600}
 
-/* ---------- 23 · recommendation ---------- */
-.reco{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px;margin-top:auto}
-.reco > div{padding:28px 32px 30px}
-.reco .kpis{margin-top:14px}
-.reco .kpi{grid-template-columns:170px minmax(0,1fr)}
-.do{list-style:none;margin:14px 0 0;padding:0;counter-reset:d}
-.do li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:baseline;padding:16px 0;border-top:1px solid rgba(3,8,12,.22);font-size:21px;line-height:1.3;font-weight:500;counter-increment:d}
-.do li::before{content:counter(d);font:900 64px/.8 var(--display);font-stretch:56%}
+/* ---------- 25 · footage routing: who films -> what -> who buys ---------- */
+.route{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1.15fr) 44px minmax(0,1fr);grid-template-rows:auto 1fr 1fr;gap:14px 0;align-items:stretch;margin-block:auto}
+.route .th{padding:0 4px 4px}
+.route .ar{display:grid;place-items:center;font:900 48px/1 var(--display);color:var(--blue)}
+.route .cell{padding:30px 32px;display:flex;flex-direction:column;justify-content:center}
+.route h3{font-size:48px;font-weight:900;font-stretch:58%;margin-bottom:6px}
+.route .cell p{font-size:21px;line-height:1.35;color:var(--soft)}
+.route .blue p,.route .blue h3{color:var(--ink)}
+.route .blue p{font-weight:500}
+.route .pay{display:block;margin-top:12px;font:500 14px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#073449}
+.route .new{display:inline-block;margin-left:8px;vertical-align:4px}
 
 @media (max-width:760px),(max-aspect-ratio:3/4){
-  .steps,.stats,.result,.opts,.reco,.method,.fail,.pair,.premium,.fcards,.mkt-row{grid-template-columns:1fr;gap:12px}
+  .route{grid-template-columns:1fr;grid-template-rows:none}
+  .route .ar,.route .th{display:none}
+  .steps,.stats,.result,.opts,.method,.fail,.pair,.premium,.fcards,.mkt-row{grid-template-columns:1fr;gap:12px}
   .fc{min-height:0}
   .fc .ev{margin-top:16px}
   .pb-top{flex-direction:column;gap:6px}
@@ -539,7 +535,6 @@ p{margin:0}
   .step + .step::before{content:none}
   .stats b{font-size:72px}
   .res-cards .big{font-size:84px}
-  .reco .kpi{grid-template-columns:1fr}
 }
 
 /* ---------- phones and portrait screens: no scaling, each slide scrolls ---------- */
@@ -567,7 +562,7 @@ p{margin:0}
   .terms{grid-template-columns:1fr 1fr;gap:12px}
   .terms div + div{border-left:0;padding-left:0}
   .q3 .row{grid-template-columns:1fr;gap:4px}
-  .macro,.rgrid,.perf,.wrong.c3,.wrong.c4,.src-cols{grid-template-columns:1fr}
+  .macro,.rgrid,.perf,.wrong.c3,.wrong.c4{grid-template-columns:1fr}
   .mc,.w,.r,.perf > div{min-height:0}
   .mc .big,.r .big,.perf .big{font-size:84px;margin-top:20px}
   .w h3{margin-top:20px}
@@ -869,79 +864,31 @@ html:not(.js) .slide{position:relative;visibility:visible;min-height:100vh}
   </div></div>
 </section>
 
-<!-- 24 · recommendation -->
-<section data-sec="strat" class="slide" aria-label="GoPro should sell its video data">
+<!-- 25 · how the footage is split -->
+<section data-sec="strat" class="slide" aria-label="Sport footage goes to video-model labs, task footage to robot labs">
   <div class="stage"><div class="vf"><i></i><i></i><i></i><i></i></div><div class="content">
-    <p class="eyebrow" data-in>05 · Strategy · Recommendation</p>
-    <h2 data-split>GoPro should sell its video data</h2>
-    <div class="reco">
-      <div class="glass" data-in>
-        <p class="label">Already happening</p>
-        <div class="kpis">
-          <div class="kpi"><b>India</b><p>Workers film their hands with head cameras so robots can learn from them</p></div>
-          <div class="kpi"><b>16M+</b><p>task videos collected by robot maker Figure, which has paid people $15M for them</p></div>
-          <div class="kpi"><b>$2.6</b><p>an hour paid to workers filming with phones and generic headsets. There is no standard device</p></div>
-        </div>
-      </div>
-      <div class="blue" data-in>
-        <p class="label">What GoPro does</p>
-        <ol class="do">
-          <li><span><b>Now:</b> license the 300,000+ opted-in hours to video-model labs, 50/50 with users</span></li>
-          <li><span><b>Next:</b> head and wrist kits that record video with motion data, for robot labs</span></li>
-          <li>A cloud service and app that check quality and consent for both</li>
-        </ol>
-      </div>
+    <p class="eyebrow" data-in>05 · Strategy · How it works</p>
+    <h2 data-split>Sport to video labs, tasks to robot labs</h2>
+    <div class="route">
+      <p class="label th" data-in>Who films</p><span></span><p class="label th" data-in>What they film</p><span></span><p class="label th" data-in>Who buys</p>
+
+      <div class="glass cell" data-in><h3>Subscribers</h3><p>The 300,000+ hours already opted in</p></div>
+      <span class="ar" data-in>→</span>
+      <div class="glass cell" data-in><h3>Sport and travel</h3><p>Surfing, skiing, biking, diving: varied real-world motion in 4K</p></div>
+      <span class="ar" data-in>→</span>
+      <div class="blue cell" data-in><h3>Video-model labs</h3><p>They train models that generate video</p><span class="pay">$1–4 a minute · 50/50 with users</span></div>
+
+      <div class="glass cell" data-in><h3>Workers <span class="badge new">New</span></h3><p>Wearing GoPro head and wrist kits</p></div>
+      <span class="ar" data-in>→</span>
+      <div class="glass cell" data-in><h3>Work tasks</h3><p>Factory, warehouse and service jobs, with motion data</p></div>
+      <span class="ar" data-in>→</span>
+      <div class="blue cell" data-in><h3>Robot makers</h3><p>Humanoids for work learn the job</p><span class="pay">Kit sales + paid per hour</span></div>
     </div>
-    <p class="glass note" data-in><b>Worth roughly $10–60M a year, so it works with Starman, not instead of it.</b> Defense sales (option B) bring revenue in the meantime</p>
   </div></div>
 </section>
 
-<!-- 19 · sources -->
-<section data-sec="src" class="slide sources" aria-label="Sources">
-  <div class="stage"><div class="vf"><i></i><i></i><i></i><i></i></div><div class="content">
-    <p class="eyebrow" data-in>Sources</p>
-    <h2 data-split>Where our numbers come from</h2>
-    <div class="src-cols">
-      <div class="glass" data-in><h3>GoPro filings</h3><ol>
-        <li>Q4 and full-year 2025 results (March 2026)</li>
-        <li>Annual reports, Form 10-K 2022 and 2025</li>
-        <li>Q1 2026 results and Form 10-Q</li>
-        <li>Q2 2026 results and Form 10-Q</li>
-        <li>Q3 2026 Form 10-Q (November 2026)</li>
-        <li>AI training program, 300,000 hours contributed (Dec 2025)</li>
-        <li>Starman Optical merger agreement (Sept 2026) and patent communication</li>
-      </ol></div>
-      <div class="glass" data-in><h3>Market and competitors</h3><ol>
-        <li>36Kr, DJI and Insta360 bringing the end of the GoPro era</li>
-        <li>36Kr, Insta360 won the legal battle</li>
-        <li>Jiemian, Insta360 net profit 2025</li>
-        <li>PetaPixel, China now owns the action cam market</li>
-        <li>Videomaker, GoPro falls behind as the market grows</li>
-        <li>Fortune Business Insights, action camera market</li>
-        <li>PhotoWorkout · ChannelNews · Tom’s Guide</li>
-        <li>CineD · TechRadar · TipRanks · Newsshooter</li>
-        <li>Caixin Global, Insta360 profit falls as R&amp;D surges (April 2026)</li>
-      </ol></div>
-      <div style="display:grid;gap:10px">
-      <div class="glass" data-in><h3>Macro environment</h3><ol>
-        <li>DroneLife, new DJI products not sold in the US</li>
-        <li>Asia News Network, memory chip shortage (TrendForce data)</li>
-        <li>Photonics.com, GoPro to merge with Starman Optical</li>
-      </ol></div>
-      <div class="glass" data-in><h3>Simulation and strategy</h3><ol>
-        <li>Tranchero et al. (2026), Strategic Management Journal: simulation method</li>
-        <li>TrendForce, optical transceiver market</li>
-        <li>KRDO / Scripps News</li>
-        <li>Al Jazeera, workers in India filming robot training data</li>
-        <li>Figure, Project Go-Big; Crypto Briefing, Figure's Index app (Sept 2026)</li>
-        <li>The Decoder, citing Bloomberg: AI labs pay $1–4 per minute of video</li>
-        <li>Let's Data Science, Indian workers paid about $2.60 an hour</li>
-        <li>Background photo: Adam Juman on Unsplash, shot on a GoPro HERO9 Black</li>
-      </ol></div>
-      </div>
-    </div>
-  </div></div>
-</section>
+<!-- last · the photo alone -->
+<section data-sec="end" class="slide photo-only" aria-label="Photo: free-diver at a shipwreck, shot on a GoPro HERO9 Black by Adam Juman"></section>
 
 </div>
 
@@ -1063,6 +1010,7 @@ html:not(.js) .slide{position:relative;visibility:visible;min-height:100vh}
     const st = $('.stage', slides[cur]); if (st) st.scrollTop = 0;
     hud(cur);
     root.style.setProperty('--depth', (cur / (N - 1)).toFixed(3));
+    root.classList.toggle('surface', slides[cur].classList.contains('photo-only'));
     history.replaceState(null, '', '#' + (cur + 1));
     tl = reveal(slides[cur]);
   };
